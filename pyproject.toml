@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meetingnotes"
+version = "0.1.0"
+description = "Turn meeting/podcast audio into structured notes with Groq Whisper + LLM"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Justin" }]
+keywords = ["speech-to-text", "whisper", "asr", "groq", "meeting-notes", "transcription", "slp"]
+dependencies = [
+    "requests>=2.31",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+meeting-notes = "meetingnotes.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["meetingnotes*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
